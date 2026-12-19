@@ -1,0 +1,57 @@
+:root {
+  /* Core brand palette */
+  --color-warm-white: #f7f5ee;
+  --color-warm-surface: #efece2;
+  --color-deep-blue: #0e2375;
+  --color-ink: #0b1126;
+  --color-sky-blue: #70c8ff;
+  --color-lime-cream: #e6f49b;
+
+  /* Collections stacking card palette */
+  --card-sky-blue: #95b1ee;
+  --card-warm-white: #fffdf5;
+  --card-lime-cream: #e7f1a8;
+  --card-deep-blue: #364c84;
+
+  /* Supporting accents — used sparingly for selected cards & compositions */
+  --color-lavender: #ded3ff;
+  --color-coral: #ff6b5b;
+  --color-mint: #beefd7;
+
+  /* Borders & subtle surfaces */
+  --color-hairline: rgba(14, 35, 117, 0.14);
+  --color-hairline-strong: rgba(14, 35, 117, 0.28);
+  --color-hairline-light: rgba(247, 245, 238, 0.18);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Layout & spacing (4px base) */
+  --page-padding: 20px;
+  --max-content-width: 1120px;
+  --section-space: 64px;
+  --card-radius: 12px;
+
+  /* Motion timings */
+  --duration-micro: 220ms;
+  --duration-component: 380ms;
+  --duration-reveal: 650ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-padding: 28px;
+    --section-space: 84px;
+    --card-radius: 14px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --page-padding: 40px;
+    --section-space: 112px;
+    --card-radius: 16px;
+  }
+}
