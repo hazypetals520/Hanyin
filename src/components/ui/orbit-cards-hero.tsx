@@ -26,17 +26,17 @@ const CSS = `
 .oh .sub{left:0;right:0;top:316px;text-align:center;font-size:16.5px;line-height:22px;color:#4a5168;letter-spacing:-.01em}
 .oh .btn{top:388px;height:48px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:500;letter-spacing:-.015em;cursor:pointer;white-space:nowrap}
 .oh .btn svg{width:13px;height:13px;flex-shrink:0;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-.oh .go{left:532px;width:194px;padding:0 20px;background:#0e2375;color:#fffdf5;box-shadow:0 10px 24px -12px rgba(14,35,117,.45)}
+.oh .go{left:534px;width:194px;padding:0 20px;background:#0e2375;color:#fffdf5;box-shadow:0 10px 24px -12px rgba(14,35,117,.45)}
 .oh .go:hover svg{transform:translateX(3px)}
-.oh .watch{left:740px;width:164px;padding:0 20px;background:#fffdf5;color:#0e2375;box-shadow:inset 0 0 0 1px rgba(14,35,117,.22),0 6px 18px -12px rgba(14,35,117,.16)}
+.oh .watch{left:742px;width:164px;padding:0 20px;background:#fffdf5;color:#0e2375;box-shadow:inset 0 0 0 1px rgba(14,35,117,.22),0 6px 18px -12px rgba(14,35,117,.16)}
 .oh .watch i{width:21px;height:21px;border-radius:50%;background:#0e2375;display:grid;place-items:center}
 .oh .watch i svg{width:8px;height:8px;margin-left:1.5px}
 
 /* centre: portrait in its orbit of cards */
 .oh .scene{left:0;top:0;width:1440px;height:981px;perspective:1980px;perspective-origin:907px 747px;pointer-events:none}
 .oh .world{position:absolute;inset:0;transform-style:preserve-3d}
-.oh .man{position:absolute;left:359px;top:430px;width:720px;height:551px;max-width:none;object-fit:contain;object-position:center bottom;transform:translateZ(0)}
-.oh .ringwrap{position:absolute;left:729px;top:689px;width:0;height:0;transform-style:preserve-3d}
+.oh .man{position:absolute;left:360px;top:430px;width:720px;height:551px;max-width:none;object-fit:contain;object-position:center bottom;transform:translateZ(0)}
+.oh .ringwrap{position:absolute;left:720px;top:689px;width:0;height:0;transform-style:preserve-3d}
 .oh .orb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(15.7deg) rotateZ(-2.8deg)}
 .oh .spin,.oh .pnl{position:absolute;left:0;top:0;transform-style:preserve-3d}
 .oh .path{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(14,35,117,.16);clip-path:inset(0 0 50% 0)}
@@ -119,6 +119,24 @@ const CSS = `
 /* reduced motion: show settled state */
 .oh.still *,.oh.still *::before{animation:none!important}
 .oh.still .lines .pulse{display:none}
+
+/* desktop keeps exact absolute CTA positioning */
+.oh .cta-row{display:contents}
+
+/* mobile & tablet: spacious vertical flow, clear of fixed header, preserving centered 3D orbit ring */
+@media (max-width: 1023px){
+  .oh{height:auto;min-height:100svh;padding-top:clamp(112px,14vh,148px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden}
+  .oh .oh-stage{position:relative;left:auto;top:auto;width:100%;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;flex:1;justify-content:space-between}
+  .oh .h1{position:relative;top:auto;left:auto;right:auto;padding:0 20px;width:100%;text-align:center}
+  .oh .h1 .l1{font-size:clamp(2.55rem,8.4vw,4.75rem);line-height:.98;letter-spacing:-.04em;word-spacing:normal;transform:none}
+  .oh .h1 .l2{font-size:clamp(2.45rem,8vw,4.55rem);line-height:1.02;letter-spacing:-.035em;word-spacing:normal;transform:none;margin-top:4px}
+  .oh .sub{position:relative;top:auto;left:auto;right:auto;margin-top:16px;padding:0 24px;max-width:460px;font-size:clamp(.92rem,2.4vw,1.06rem);line-height:1.55;text-align:center}
+  .oh .cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:24px;padding:0 20px;width:100%;position:relative;z-index:5}
+  .oh .btn{position:relative;top:auto;left:auto;width:auto;min-width:158px;height:48px;padding:0 22px}
+  .oh .scene{position:relative;left:auto;top:auto;width:1440px;height:calc(555px * var(--oh-ms,.52));margin:24px 0 0;perspective:1980px;perspective-origin:720px calc(320px * var(--oh-ms,.52));flex-shrink:0}
+  .oh .scene .world{position:absolute;left:0;top:auto;bottom:0;width:1440px;height:981px;transform-origin:720px 981px;transform:scale(var(--oh-ms,.52))}
+  .oh .lines,.oh .cardL,.oh .cardR,.oh .badge,.oh .tl-line,.oh .trusted,.oh .br-star,.oh .br-line,.oh .calm{display:none}
+}
 `;
 
 const CHAT =
@@ -210,13 +228,15 @@ export function OrbitHero({
   const { scrollToSection } = useLenis();
   const reducedMotion = useReducedMotion();
 
-  // Scale the 1440px stage to the section's width.
+  // Scale the 1440px desktop stage and the mobile/tablet orbit ring cleanly.
   useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) =>
-      el.style.setProperty('--oh-s', String(e.contentRect.width / 1440)),
-    );
+    const ro = new ResizeObserver(([e]) => {
+      const w = e.contentRect.width;
+      el.style.setProperty('--oh-s', String(w / 1440));
+      el.style.setProperty('--oh-ms', String(Math.min(0.86, Math.max(0.45, w / 760))));
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -393,32 +413,34 @@ export function OrbitHero({
           ))}
         </p>
 
-        <a
-          href="#collections"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection('collections');
-          }}
-          className="abs btn go"
-        >
-          {primaryCta} <Arrow d="M1.5 6h9M7 2.5L10.5 6 7 9.5" />
-        </a>
+        <div className="cta-row">
+          <a
+            href="#collections"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('collections');
+            }}
+            className="abs btn go"
+          >
+            {primaryCta} <Arrow d="M1.5 6h9M7 2.5L10.5 6 7 9.5" />
+          </a>
 
-        <a
-          href="#contact"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection('contact');
-          }}
-          className="abs btn watch"
-        >
-          <i>
-            <svg viewBox="0 0 8 8" aria-hidden="true">
-              <path d="M1 .6v6.8L7 4z" fill="#fff" />
-            </svg>
-          </i>
-          {secondaryCta}
-        </a>
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('contact');
+            }}
+            className="abs btn watch"
+          >
+            <i>
+              <svg viewBox="0 0 8 8" aria-hidden="true">
+                <path d="M1 .6v6.8L7 4z" fill="#fff" />
+              </svg>
+            </i>
+            {secondaryCta}
+          </a>
+        </div>
 
         <svg className="abs lines" viewBox="0 0 1440 981" aria-hidden="true">
           <path

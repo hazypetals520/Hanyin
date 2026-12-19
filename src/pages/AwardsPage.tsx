@@ -59,7 +59,7 @@ export function AwardsPage() {
   };
 
   return (
-    <section id="awards" className="editorial-container py-16 md:py-24">
+    <section id="awards" className="editorial-container py-20 sm:py-24 md:py-24">
       <SectionHeading
         title="AWARDS"
         as="h2"

@@ -38,7 +38,7 @@ export function EducationPage() {
   return (
     <section
       id="education"
-      className="dark-surface relative bg-[var(--color-deep-blue)] pt-14 pb-12 text-[var(--color-warm-white)] md:pt-20 md:pb-16"
+      className="dark-surface relative bg-[var(--color-deep-blue)] pt-24 pb-20 text-[var(--color-warm-white)] sm:pt-28 sm:pb-24 md:pt-20 md:pb-16"
     >
       <div className="editorial-container">
         <SectionHeading
@@ -117,15 +117,15 @@ export function EducationPage() {
                         className="pointer-events-none absolute -bottom-24 -left-16 h-52 w-52 rounded-full bg-[var(--color-lime-cream)]/14 blur-3xl"
                       />
 
-                      <div className="relative flex flex-col items-center gap-6 p-6 text-center sm:flex-row sm:items-stretch sm:gap-7 sm:p-7 sm:text-left">
+                      <div className="relative flex flex-col items-center justify-center gap-6 p-6 text-center sm:flex-row sm:items-center sm:gap-7 sm:p-7 sm:text-left">
                         {/* Visual Emblem Column */}
                         {item.image ? (
-                          <div className="relative shrink-0">
-                            <div className="relative h-36 w-36 overflow-hidden rounded-[18px] border-2 border-[var(--color-warm-white)]/20 bg-[#b30816] shadow-[0_14px_30px_rgba(6,13,44,0.4)] transition-transform duration-300 group-hover:scale-[1.03] group-hover:-rotate-1 sm:h-44 sm:w-44">
+                          <div className="relative flex shrink-0 items-center justify-center">
+                            <div className="relative flex h-36 w-36 items-center justify-center overflow-hidden rounded-[18px] border-2 border-[var(--color-warm-white)]/20 bg-[#b30816] shadow-[0_14px_30px_rgba(6,13,44,0.4)] transition-transform duration-300 group-hover:scale-[1.03] group-hover:-rotate-1 sm:h-44 sm:w-44">
                               <img
                                 src={item.image}
                                 alt={item.imageAlt ?? item.provider ?? item.title}
-                                className="h-full w-full object-cover"
+                                className="h-full w-full object-contain object-center"
                               />
                             </div>
                             <span

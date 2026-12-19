@@ -142,14 +142,20 @@ export function Timeline({
   useGSAP(
     () => {
       const section = sectionRef.current;
-      if (!section) return;
+      const slider = wholeSliderRef.current;
+      if (!section || !slider) return;
 
-      const isMobile = window.innerWidth < 640;
-      const slidePercent = isMobile ? -64 : -38;
-      const lineWidth = isMobile ? '92%' : '98%';
-      const lineStart = isMobile ? 'top 35%' : 'top 25%';
-      const slideEnd = isMobile ? '86% 60%' : '92% bottom';
-      const lineEnd = isMobile ? '84% 60%' : '92% bottom';
+      const isCompact = window.innerWidth < 1024;
+      const lineWidth = '100%';
+      const lineStart = isCompact ? 'top 30%' : 'top 25%';
+      const slideEnd = 'bottom bottom';
+      const lineEnd = '95% bottom';
+
+      const getScrollDistance = () => {
+        const viewport = slider.parentElement;
+        if (!viewport) return 0;
+        return -Math.max(0, slider.scrollWidth - viewport.clientWidth);
+      };
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -165,9 +171,9 @@ export function Timeline({
       });
 
       tl.fromTo(
-        wholeSliderRef.current,
-        { xPercent: 0 },
-        { xPercent: slidePercent },
+        slider,
+        { x: 0 },
+        { x: getScrollDistance },
       );
 
       if (reducedMotion) {
@@ -234,12 +240,11 @@ export function Timeline({
       });
 
       const total = normalizedItems.length;
-      const isMobile = window.innerWidth < 640;
 
       normalizedItems.forEach((item, index) => {
         const ratio = total > 1 ? index / (total - 1) : 0;
-        const startPos = isMobile ? Math.round(12 + ratio * 46) : Math.round(8 + ratio * 46);
-        const endPos = startPos + 22;
+        const startPos = Math.round(6 + ratio * 52);
+        const endPos = startPos + 20;
 
         const lineSelector = `.jl-${item.id}`;
         const dotSelector = `.jd-${item.id}`;
@@ -312,16 +317,16 @@ export function Timeline({
   return (
     <div
       ref={sectionRef}
-      className="relative h-[145vw] min-h-[150vh] w-full max-[639px]:h-[235vh] max-[639px]:min-h-[190vh]"
+      className="relative h-[180vw] min-h-[180vh] w-full max-[1023px]:h-[260vh] max-[1023px]:min-h-[220vh]"
       style={sectionStyle}
     >
       <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden">
         <div
           ref={wholeSliderRef}
-          className="flex h-[29vw] w-[155vw] items-center gap-[4vw] px-[5vw] max-[639px]:h-[72vh] max-[639px]:w-[285vw] max-[639px]:gap-[8vw] max-[639px]:px-[6vw]"
+          className="flex h-[29vw] w-max items-center gap-[4vw] pr-[12vw] pl-[5vw] max-[1023px]:h-[62vh] max-[1023px]:gap-[8vw] max-[1023px]:pr-[18vw] max-[1023px]:pl-[6vw]"
         >
           {imageUrl ? (
-            <div className="h-full w-[32vw] shrink-0 overflow-hidden rounded-[18px] max-[639px]:h-[54vw] max-[639px]:w-[78vw] max-[639px]:rounded-[18px]">
+            <div className="h-full w-[32vw] shrink-0 overflow-hidden rounded-[18px] max-[1023px]:h-[50vw] max-[1023px]:w-[72vw] max-[1023px]:max-h-[400px] max-[1023px]:max-w-[520px] max-[1023px]:rounded-[18px]">
               <img
                 src={imageUrl}
                 alt={imageAlt}
@@ -331,11 +336,11 @@ export function Timeline({
             </div>
           ) : null}
 
-          <div className="relative h-full w-full">
+          <div className="relative flex h-full w-max flex-col">
             {/* Horizontal connecting line + endpoints */}
             <div className="absolute top-1/2 left-0 flex h-fit w-full -translate-y-1/2 items-center">
               <div
-                className="h-[0.75vw] w-[0.75vw] shrink-0 rounded-full max-[639px]:h-[2.2vw] max-[639px]:w-[2.2vw]"
+                className="h-[0.75vw] w-[0.75vw] shrink-0 rounded-full max-[1023px]:h-2.5 max-[1023px]:w-2.5"
                 style={activeStyle}
               />
               <div
@@ -343,28 +348,28 @@ export function Timeline({
                 style={activeStyle}
               />
               <div
-                className="h-[0.75vw] w-[0.75vw] shrink-0 rounded-full max-[639px]:h-[2.2vw] max-[639px]:w-[2.2vw]"
+                className="h-[0.75vw] w-[0.75vw] shrink-0 rounded-full max-[1023px]:h-2.5 max-[1023px]:w-2.5"
                 style={activeStyle}
               />
             </div>
 
             {/* Top Lane */}
-            <div className="flex h-1/2 w-full items-center justify-start gap-[2vw]">
-              <div className="h-full w-[22vw] shrink-0 pt-[1.5vw] max-[639px]:h-fit max-[639px]:w-[52vw] max-[639px]:pt-[4vw]">
-                <h3 className="font-display w-[80%] text-[2.4vw] leading-[0.98] font-bold tracking-[-0.03em] max-[639px]:text-[7vw]">
+            <div className="flex h-1/2 w-max items-center justify-start gap-[2vw] max-[1023px]:gap-6">
+              <div className="h-full w-[22vw] shrink-0 pt-[1.5vw] max-[1023px]:h-fit max-[1023px]:w-[220px] max-[1023px]:pt-4">
+                <h3 className="font-display w-[80%] text-[2.4vw] leading-[0.98] font-bold tracking-[-0.03em] max-[1023px]:text-3xl">
                   {title}
                 </h3>
               </div>
 
-              <div className="flex h-full w-full gap-x-[22vw] max-[639px]:gap-x-[48vw]">
+              <div className="flex h-full gap-x-[20vw] max-[1023px]:gap-x-48">
                 {topItems.map((item) => (
                   <div
                     key={`top-${item.id}`}
-                    className="relative h-full w-[27vw] shrink-0 px-[2.4vw] max-[639px]:flex max-[639px]:w-[66vw] max-[639px]:flex-col max-[639px]:px-[6vw]"
+                    className="relative h-full w-[27vw] shrink-0 px-[2.4vw] max-[1023px]:flex max-[1023px]:w-[260px] max-[1023px]:flex-col max-[1023px]:px-6"
                   >
                     <div className="absolute top-0 bottom-0 left-0 h-full w-full">
                       <div
-                        className={`relative aspect-square size-[0.95vw] -translate-x-1/2 rounded-full max-[639px]:size-[2.5vw] jd-${item.id}`}
+                        className={`relative aspect-square size-[0.95vw] -translate-x-1/2 rounded-full max-[1023px]:size-3 jd-${item.id}`}
                         style={activeStyle}
                       />
                       <div
@@ -373,14 +378,14 @@ export function Timeline({
                       />
                     </div>
 
-                    <div className="mt-[-0.5vw] space-y-[0.75vw] max-[639px]:mt-[-1vw] max-[639px]:space-y-[2vw]">
+                    <div className="mt-[-0.5vw] space-y-[0.75vw] max-[1023px]:mt-0 max-[1023px]:space-y-2">
                       <h4
-                        className={`font-display text-[2vw] leading-none font-bold tracking-[-0.02em] max-[639px]:text-[5.5vw] title-${item.id}`}
+                        className={`font-display text-[2vw] leading-none font-bold tracking-[-0.02em] max-[1023px]:text-2xl title-${item.id}`}
                       >
                         {item.period}
                       </h4>
                       <p
-                        className={`w-[95%] font-sans text-[1.25vw] leading-[1.3] font-medium max-[639px]:text-[4vw] description-${item.id}`}
+                        className={`w-[95%] font-sans text-[1.25vw] leading-[1.3] font-medium max-[1023px]:text-base description-${item.id}`}
                         style={mutedTextStyle}
                       >
                         {item.title}
@@ -392,41 +397,41 @@ export function Timeline({
             </div>
 
             {/* Bottom Lane */}
-            <div className="flex h-1/2 w-full items-center justify-start gap-[2vw]">
-              <div className="h-full w-[22vw] shrink-0 pt-[1.5vw] max-[639px]:w-[52vw] max-[639px]:pt-[4vw]">
+            <div className="flex h-1/2 w-max items-center justify-start gap-[2vw] max-[1023px]:gap-6">
+              <div className="h-full w-[22vw] shrink-0 pt-[1.5vw] max-[1023px]:w-[220px] max-[1023px]:pt-4">
                 <p
-                  className="font-display text-[1.35vw] leading-none font-semibold tracking-[0.08em] uppercase max-[639px]:text-[3.8vw]"
+                  className="font-display text-[1.35vw] leading-none font-semibold tracking-[0.08em] uppercase max-[1023px]:text-sm"
                   style={mutedTextStyle}
                 >
                   {periodLabel}
                 </p>
               </div>
 
-              <div className="ml-[24vw] flex h-full w-full gap-x-[22vw] max-[639px]:ml-[36vw] max-[639px]:gap-x-[48vw]">
+              <div className="ml-[22vw] flex h-full gap-x-[20vw] max-[1023px]:ml-36 max-[1023px]:gap-x-48">
                 {bottomItems.map((item) => (
                   <div
                     key={`bottom-${item.id}`}
-                    className="relative h-full w-[28vw] shrink-0 px-[2.4vw] max-[639px]:w-[68vw] max-[639px]:px-[6vw]"
+                    className="relative h-full w-[28vw] shrink-0 px-[2.4vw] max-[1023px]:w-[270px] max-[1023px]:px-6"
                   >
                     <div className="absolute bottom-[-1%] left-0 h-full w-full">
                       <div
-                        className={`h-[94%] w-px origin-top rounded-full max-[639px]:h-full jl-${item.id}`}
+                        className={`h-[94%] w-px origin-top rounded-full max-[1023px]:h-full jl-${item.id}`}
                         style={activeStyle}
                       />
                       <div
-                        className={`relative aspect-square size-[0.95vw] w-auto -translate-x-1/2 rounded-full max-[639px]:size-[2.5vw] jd-${item.id}`}
+                        className={`relative aspect-square size-[0.95vw] w-auto -translate-x-1/2 rounded-full max-[1023px]:size-3 jd-${item.id}`}
                         style={activeStyle}
                       />
                     </div>
 
-                    <div className="flex h-full w-full flex-col justify-end space-y-[0.75vw] max-[639px]:space-y-[2vw]">
+                    <div className="flex h-full w-full flex-col justify-end space-y-[0.75vw] max-[1023px]:space-y-2">
                       <h4
-                        className={`font-display text-[2vw] leading-none font-bold tracking-[-0.02em] max-[639px]:text-[5.5vw] title-${item.id}`}
+                        className={`font-display text-[2vw] leading-none font-bold tracking-[-0.02em] max-[1023px]:text-2xl title-${item.id}`}
                       >
                         {item.period}
                       </h4>
                       <p
-                        className={`w-[95%] font-sans text-[1.25vw] leading-[1.3] font-medium max-[639px]:text-[4vw] description-${item.id}`}
+                        className={`w-[95%] font-sans text-[1.25vw] leading-[1.3] font-medium max-[1023px]:text-base description-${item.id}`}
                         style={mutedTextStyle}
                       >
                         {item.title}

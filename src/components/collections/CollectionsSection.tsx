@@ -123,7 +123,7 @@ export function CollectionsSection() {
   return (
     <section
       id="collections"
-      className="editorial-container pt-24 pb-12 md:pt-32 md:pb-16"
+      className="editorial-container pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-32 md:pb-16"
     >
       <SectionHeading
         title="COLLECTIONS"
